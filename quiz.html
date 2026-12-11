@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+<head>
+    <title>Spider Verse Quiz!!!</title>
+
+
+</head>
+
+<body>
+
+    <h1>Spidey Verse Mini Quiz!!!</h1>
+
+
+    <h3>1. What is Miles Morales' superhero name?</h3>
+
+    <input type="radio" name="q1" value="0">Iron Man
+    <input type="radio" name="q2" value="1">Spider-Man
+    <input type="radio" name="q3" value="0">Batman
+
+    <h3>2. Which Earch is Miles Morales originally from?</h3>
+
+    <input type="radio" name="q1" value="0">Earth-1610
+    <input type="radio" name="q2" value="1">Earth-616
+    <input type="radio" name="q3" value="0">Earth-42
+
+
+    <h3>3. What is Gwn Stacy's superhero identity?</h3>
+
+    <input type="radio" name="q1" value="0">Black Widoe
+    <input type="radio" name="q2" value="1">Spider-Woman
+    <input type="radio" name="q3" value="0">Captain Marvel
+
+    <br><br>
+    <button onclick="checkscore()">Submit Quiz</button>
+
+    <h2 id="result"></h2>
+
+
+    <style>
+        body{
+            background-color:rgb(4, 19, 75);
+            color:white;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+        }
+
+        h1{
+            color:red;
+
+        }
+
+        button{
+            background-color:rgb(38, 193, 201);
+
+        
+        }
+        button:hover{
+            background-color: purple;
+        }
+
+        #result{
+            color:violet;
+            font-size:25px;
+        }
+    </style>
+
+
+
+
+    <script>
+        function checkscore() {
+            let score = 0;
+            let answers = document.querySelectorAll(
+                'input[type="radio"]:checked'
+            );
+
+
+            if (answer.legnth !==3) {
+                document.getElementById("result").innerHTML = 
+                "Please Answer all questions!";
+                return;
+            }
+            answer.forEach(function(answer){
+                 score += Number(answer.value);
+            });
+
+            document.getElementById("result").innerHTML =
+            "your Score:  " + score + "/3";
+
+            if (score ===3) {
+                document.getElementById("result").innerHTML +=
+            
+            "<br> You are a true Miles Morales fan!";}
+        }
+    
+
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+
+
+
+
+</html>
