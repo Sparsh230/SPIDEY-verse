@@ -17,20 +17,20 @@
     <h3>1. What is Miles Morales' superhero name?</h3>
 
     <input type="radio" name="q1" value="0">Iron Man
-    <input type="radio" name="q2" value="1">Spider-Man
-    <input type="radio" name="q3" value="0">Batman
+    <input type="radio" name="q1" value="1">Spider-Man
+    <input type="radio" name="q1" value="0">Batman
 
     <h3>2. Which Earch is Miles Morales originally from?</h3>
 
-    <input type="radio" name="q1" value="0">Earth-1610
-    <input type="radio" name="q2" value="1">Earth-616
-    <input type="radio" name="q3" value="0">Earth-42
+    <input type="radio" name="q2" value="1">Earth-1610
+    <input type="radio" name="q2" value="0">Earth-616
+    <input type="radio" name="q2" value="0">Earth-42
 
 
     <h3>3. What is Gwn Stacy's superhero identity?</h3>
 
-    <input type="radio" name="q1" value="0">Black Widoe
-    <input type="radio" name="q2" value="1">Spider-Woman
+    <input type="radio" name="q3" value="0">Black Widoe
+    <input type="radio" name="q3" value="1">Spider-Woman
     <input type="radio" name="q3" value="0">Captain Marvel
 
     <br><br>
@@ -67,37 +67,34 @@
         }
     </style>
 
+<script>
+    function checkscore() {
+        let score = 0;
 
+        let answers = document.querySelectorAll(
+            'input[type="radio"]:checked'
+        );
 
-
-    <script>
-        function checkscore() {
-            let score = 0;
-            let answers = document.querySelectorAll(
-                'input[type="radio"]:checked'
-            );
-
-
-            if (answer.legnth !==3) {
-                document.getElementById("result").innerHTML = 
-                "Please Answer all questions!";
-                return;
-            }
-            answer.forEach(function(answer){
-                 score += Number(answer.value);
-            });
-
+        if (answers.length !== 3) {
             document.getElementById("result").innerHTML =
-            "your Score:  " + score + "/3";
-
-            if (score ===3) {
-                document.getElementById("result").innerHTML +=
-            
-            "<br> You are a true Miles Morales fan!";}
+                "Please answer all questions!";
+            return;
         }
-    
 
-    </script>
+        answers.forEach(function(answer) {
+            score += Number(answer.value);
+        });
+
+        document.getElementById("result").innerHTML =
+            "Your Score: " + score + "/3";
+
+        if (score === 3) {
+            document.getElementById("result").innerHTML +=
+                "<br>You are a true Miles Morales fan!";
+        }
+    }
+</script>
+
 
 
 

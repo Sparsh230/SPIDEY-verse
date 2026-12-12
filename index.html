@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <title>Spidey verse</title>
     <link rel="icon" type="image/x-icon" href="https://pbs.twimg.com/profile_images/2066324450463956992/M3DDo6CY_400x400.jpg">
+    
+    
     <style>
-        
+
 a:link {
   color: red;
   background-color: transparent;
@@ -17,9 +19,20 @@ a:hover {
   background-color: transparent;
   text-decoration: underline;
 }
+body {
+    background-image: linear-gradient(
+        rgba(0, 0, 0, 0.5),
+        rgba(0, 0, 0, 0.5)
+    ), url("https://images.squarespace-cdn.com/content/v1/5fe4caeadae61a2f19719512/00b92a5b-e702-444c-b0aa-275d7842f368/Miles+Morales+Freefall");
 
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+}
 
-   </style>
+</style>
     
 </head>
 
@@ -37,6 +50,7 @@ a:hover {
   <button>Watch Trailer</button>
 </a>
 <style> 
+
   button {
     background-color: blueviolet;
     color: black;
@@ -48,7 +62,164 @@ a:hover {
   }
 </style>
 
+<section class="multiverse">
+  <div class="sticky-scene" id="scene">
 
+    <h1 id="earth">EARTH-1610</h1>
+    <div class="character">
+
+  <img src="miles.png" id="miles">
+  <img src="OIP.png" id="prowler">
+   </div>
+
+   <h2 id="identity">Spider-Man</h2>
+
+   <p id="quote">Anyone can wear the mask.</p>
+
+   <p> Scroll to enter another universse</p>
+
+
+
+   <style>
+    .multiverse{
+      height: 300vh;
+
+    }
+
+    .sticky-scene {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle, #4b084a, #ffffff);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: cenetr;
+      font-family: Arial,sans-serif;
+
+    }
+
+    .character{
+      position: relative;
+      width: 80vw;
+      max-width: 400px;
+      height: 55vh;
+    }
+    .character img{
+      position:absolute;
+      width:100%;
+      height: 100%;
+      object-fit:contain;
+
+    }
+    #miles{
+      opacity:1;
+
+    }
+    #prowler{
+      opacity: 0;
+    
+    }
+
+    #earth{
+      font-size: 45px;
+      letter-spacing: 8px;
+      margin:10px;
+
+    }
+    #identity{
+      font-size:40px;
+      letter-spacing:5px;
+      margin:10px;
+    }
+
+    #quote{
+      font-style: italic;
+
+    }
+    .glitch{
+      animation: glitch 0.15s infinite;
+
+    }
+
+    @keyframes glitch{
+      0% {
+        transform: translate(3px, -3px);
+        filter: hue-rotate(40deg);
+      }
+
+      50%{
+        transform: translate(-3px,3px);
+        filter:hue-rotate(-40deg);
+      
+      }
+
+      100%{
+        transform: translate(0);
+      }
+    }
+
+
+    
+
+
+   </style>
+   <script>
+    const section = document.querySelector(".multiverse");
+    const scene = document.getElementById("scene");
+    const miles = document.getElementById("miles");
+    const prowler = document.getElementById("prowler");
+    const earth = document.getElementById("earth");
+    const identity = document.getElementById("identity");
+    const quote = document.getElementById("quote");
+
+    function updateScene() {
+      let progress = -section.getBoundingClientRect().top /
+        (section.offsetHeight - window.innerHeight);
+
+      progress = Math.max(0, Math.min(1, progress));
+      miles.style.opacity = 1 - progress;
+      prowler.style.opacity = progress;
+
+      miles.style.transform = `scale(${1 + progress * 0.2})`;
+      prowler.style.transform = `scale(${0.8 + progress * 0.2})`;
+
+      let red = Math.round(165 - progress * 65);
+      let blue = Math.round(32 + progress * 223);
+
+      scene.style.background = `radial-gradient(circle,
+        rgb(${red},0,${blue}), #080808)`;
+
+      if (progress > 0.5) {
+        earth.innerText = "EARTH-42";
+        identity.innerText = "THE PROWLER";
+        quote.innerText = "A different universe. A different destiny.";
+      } else {
+        earth.innerText = "EARTH-1610";
+        identity.innerText = "SPIDER-MAN";
+        quote.innerText = "Anyone can wear the mask.";
+      }
+
+      if (progress > 0.4 && progress < 0.6) {
+        scene.classList.add("glitch");
+      } else {
+        scene.classList.remove("glitch");
+      }
+    }
+
+    window.addEventListener("scroll", updateScene);
+    updateScene();
+   </script>
+
+
+
+
+
+
+  </div>
+</section>
 
 
 
